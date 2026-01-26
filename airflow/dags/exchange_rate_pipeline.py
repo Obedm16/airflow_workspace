@@ -1,7 +1,7 @@
 # Imports
 from airflow import DAG
 from airflow.operators.bash_operator import BashOperator
-from airflow.operators.email_operator import EmailOperator
+from airflow.providers.smtp.operators.smtp import EmailOperator
 from airflow.operators.python_operator import PythonOperator
 from datetime import datetime, timedelta
 from clean_data import clean_data

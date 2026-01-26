@@ -1,5 +1,5 @@
 from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
 from datetime import datetime, timedelta
 import requests
 
@@ -10,9 +10,21 @@ def print_date():
     print(f"Today is {datetime.today().date()}")
 
 def print_random_quote():
-    response = requests.get("https://api.quotable.io/random")
-    quote = response.json().get("content", "No quote available")
-    print(f'Quote of the day: "{quote}"')
+    try:
+        response = requests.get("https://zenquotes.io/api/random")
+        data = response.json()  # This is a list
+        if data and isinstance(data, list):
+            quote = data[0].get("q", "No quote available")
+            author = data[0].get("a", "Unknown")
+        else:
+            quote = "No quote available"
+            author = "Unknown"
+    except Exception as e:
+        quote = f"No quote available: {e}"
+        author = "Unknown"
+
+    print(f'Quote of the day: "{quote}" — {author}')
+
 
 default_args = {
     "start_date": datetime(2025, 12, 8),  # pick a fixed start date

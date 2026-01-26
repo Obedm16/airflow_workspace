@@ -1,8 +1,6 @@
-version: '3'
-
 services:
-  sleek-airflow:
-    image: airflowworkspace:latest
+  airflow-workspace:
+    image: airflow
     
     volumes:
       - ./airflow:/opt/airflow
@@ -11,6 +9,6 @@ services:
       - "8080:8080"
     command: airflow standalone
 
-    sample-smtp:
-      image: bytemarrk/stmp
-      restart: always
+    # localhost:
+    #   image: bytemarrk/stmp
+    #   restart: always 
